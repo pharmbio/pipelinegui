@@ -33,8 +33,14 @@
   <!-- fancy tree view plugin -->
   <link href="//cdn.jsdelivr.net/npm/jquery.fancytree@2.27/dist/skin-win8/ui.fancytree.min.css" rel="stylesheet">
 
+  <!-- TomSelect -->
+  <link href="https://cdn.jsdelivr.net/npm/tom-select@2.6.1/dist/css/tom-select.css" rel="stylesheet">
+
   <!-- Custom inline css override -->
   <style type="text/css">
+    .ts-dropdown .ts-dropdown-content {
+      max-height: 60vh;
+    }
     /* Jquery-bonzai override */
     .bonsai>li {
       font-size: 14px;
@@ -238,6 +244,9 @@
 
   <!-- range-slider jquery plugin-->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.0/js/ion.rangeSlider.min.js"></script>
+
+  <!-- TomSelect -->
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.6.1/dist/js/tom-select.complete.min.js"></script>
 
   <!-- main javascript for this GUI -->
   <script src='/static/main.js?version=1.08'></script>

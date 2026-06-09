@@ -29,8 +29,8 @@
             <div class="input-group-prepend ml-2">
               <label class="input-group-text" for="analysis_pipelines-select">All:</label>
             </div>
-            <select name="analysis_pipelines-select" class="form-control" style="max-width: 300px;"
-              id="analysis_pipelines-select">
+            <select name="analysis_pipelines-select" id="analysis_pipelines-select"
+              placeholder="Type to filter…" style="width: 600px; max-width: 100%;">
             </select>
 
           </div>
@@ -219,6 +219,8 @@
 
     document.addEventListener('DOMContentLoaded', function() {
 
+      new TomSelect('#analysis_pipelines-select', { create: false, maxOptions: null, sortField: { field: 'text', direction: 'asc' } });
+
       // Setup UI
       initRunAnalysisPage();
 
@@ -233,7 +235,11 @@
               // Reset other selects
               selects.forEach(function(otherSelect) {
                   if (otherSelect !== select) {
-                      otherSelect.selectedIndex = 0;
+                      if (otherSelect.tomselect) {
+                          otherSelect.tomselect.setValue('');
+                      } else {
+                          otherSelect.selectedIndex = 0;
+                      }
                   }
               });
 

@@ -14,7 +14,7 @@
             <div class="input-group-prepend">
               <label class="input-group-text" for="analysis_pipelines-select">Select analysis:</label>
             </div>
-            <select class="form-control" style="max-width: 300px;" id="analysis_pipelines-select">
+            <select id="analysis_pipelines-select" placeholder="Type to filter…" style="width: 600px; max-width: 100%;">
             </select>
 
           </div>
@@ -137,6 +137,12 @@
 
     // jQuery init methods
     $(document).ready(function () {
+
+      new TomSelect('#analysis_pipelines-select', {
+        create: false,
+        maxOptions: null,
+        sortField: { field: 'text', direction: 'asc' }
+      });
 
       initCreateAnalysisPage();
 

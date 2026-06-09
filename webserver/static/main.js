@@ -1416,6 +1416,10 @@ function processPipelinesSelect(elemSelectId, processFunction, selected = "") {
   if (!selected) {
     elemSelect.options.selectedIndex = 0;
   }
+
+  if (elemSelect.tomselect) {
+    elemSelect.tomselect.sync();
+  }
 }
 
 function filterStandardPipelines(pipelines) {
