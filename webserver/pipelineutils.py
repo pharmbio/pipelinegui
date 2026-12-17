@@ -1,6 +1,35 @@
 
 import json
 import os
+import re
+
+# 'all', or comma-separated integers/ranges such as '0,2-5'. Kept in step with
+# parse_z_spec() in cppipeline2 server/database.py, which does the selection.
+_Z_PLANE_RE = re.compile(r'all|-?\d+(\s*-\s*-?\d+)?(\s*,\s*-?\d+(\s*-\s*-?\d+)?)*', re.IGNORECASE)
+
+
+def normalize_z_plane(z_plane, runs_on_cppipeline2):
+    """
+    Validate the z-plane field and return the value to store in meta['z']
+    ('' means the backend's default, the middle plane).
+
+    'all' and ranges beyond the real planes are resolved by cppipeline2
+    (Pelle). cp_pipeline (k8s/Haswell) can't parse 'all', so it is refused there.
+    runs_on_cppipeline2: True when run_on_pelle/run_on_uppmax/run_on_hpcdev is set,
+    the flags cp_pipeline uses to skip an analysis. Drop this check once the
+    cppipeline2 kube backend replaces cp_pipeline.
+    """
+    z = str(z_plane or '').strip()
+    if not z:
+        return ''
+    if not _Z_PLANE_RE.fullmatch(z):
+        raise ValueError(f"Invalid z-plane '{z}': use 'all' or integers/ranges like 0,2-5")
+    if z.lower() == 'all':
+        if not runs_on_cppipeline2:
+            raise ValueError("z-plane 'all' is only supported on Pelle (cppipeline2), "
+                             "not on the Kubernetes/Haswell pipeline")
+        return 'all'
+    return z
 
 
 def veify_analysis_pipeline_meta(meta):

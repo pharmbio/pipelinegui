@@ -302,6 +302,14 @@ class RunAnalysisQueryHandler(tornado.web.RequestHandler): #pylint: disable=abst
         logging.info(f"run_location: {run_location}")
         logging.info(f"priority: {priority}")
 
+        # Validate once, before any plate is submitted
+        try:
+            pipelineutils.normalize_z_plane(z_plane, run_on_uppmax or run_on_pelle or run_on_hpcdev)
+        except ValueError as e:
+            self.set_status(400)
+            self.write(str(e))
+            return
+
         plate_acqs_list = pipelineutils.parse_string_of_num_and_ranges(plate_acq_input)
         for plate_acquisition in plate_acqs_list:
             results = dbqueries.submit_analysis(plate_acquisition,

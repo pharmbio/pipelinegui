@@ -5,6 +5,7 @@ import time
 import psycopg2
 import psycopg2.extras
 import settings as pipelinegui_settings
+import pipelineutils
 
 def get_connection():
     return psycopg2.connect(     host=pipelinegui_settings.DB_HOSTNAME,
@@ -198,6 +199,9 @@ def submit_analysis(plate_acquisition, analysis_pipeline_name,cellprofiler_versi
                     well_filter, site_filter, z_plane="", priority_string="", run_on_uppmax=False, run_on_pharmbio=False, run_on_haswell=False, run_on_pelle=False, run_on_hpcdev=False, run_location=None, submitted_by=None):
 
     logging.debug("save_analysis_pipelines")
+
+    # Raises ValueError before anything is written
+    z_plane = pipelineutils.normalize_z_plane(z_plane, run_on_uppmax or run_on_pelle or run_on_hpcdev)
 
     conn = None
     try:

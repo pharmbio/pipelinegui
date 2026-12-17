@@ -1627,6 +1627,17 @@ function verifyRunAnalysisInputData() {
       return;
   }
 
+  // Same rules as normalize_z_plane() in pipelineutils.py (the server checks again)
+  if (zPlane && !/^(all|-?\d+(\s*-\s*-?\d+)?(\s*,\s*-?\d+(\s*-\s*-?\d+)?)*)$/i.test(zPlane)) {
+      displayModalMessage("z-plane must be 'all' or integers/ranges like 0,2-5.");
+      return;
+  }
+  if (zPlane.toLowerCase() === 'all' &&
+      !isCheckboxChecked('run-pelle-cbx') && !isCheckboxChecked('run-hpcdev-cbx')) {
+      displayModalMessage("z-plane 'all' is only supported when running on Pelle.");
+      return;
+  }
+
   const pipeline = getFirstSelectedPipeline();
   if (!pipeline) {
       displayModalMessage("Pipeline is blank. No can do.");
@@ -1644,7 +1655,7 @@ function verifyRunAnalysisInputData() {
       message += `<br><br>Well-Filter: ${wellFilter}`;
   }
   if (zPlane) {
-      message += `<br><br>Z-Plane: ${zPlane}`;
+      message += `<br><br>Z-Plane: ${zPlane.toLowerCase() === 'all' ? 'all (every z-plane of the plate)' : zPlane}`;
   }
 
   if (isCheckboxChecked('run-pharmbio-cbx')) {
