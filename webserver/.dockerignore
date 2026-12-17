@@ -3,3 +3,13 @@ venv/
 share/
 .git/
 .idea/
+
+# Secrets: the image is public on ghcr.io. Real values come from env at runtime
+# (imagedb-secret in k8s, .env via docker-compose locally).
+.env
+.env.*
+!.env.template
+*.pem
+*.key
+.ssh/
+kube_config/
