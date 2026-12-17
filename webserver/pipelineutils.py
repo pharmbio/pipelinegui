@@ -23,7 +23,8 @@ def normalize_z_plane(z_plane, runs_on_cppipeline2):
     if not z:
         return ''
     if not _Z_PLANE_RE.fullmatch(z):
-        raise ValueError(f"Invalid z-plane '{z}': use 'all' or integers/ranges like 0,2-5")
+        # 'all' is accepted but not advertised until cppipeline2 prod supports it
+        raise ValueError(f"Invalid z-plane '{z}': use integers/ranges like 0,2-5")
     if z.lower() == 'all':
         if not runs_on_cppipeline2:
             raise ValueError("z-plane 'all' is only supported on Pelle (cppipeline2), "

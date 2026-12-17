@@ -1629,7 +1629,7 @@ function verifyRunAnalysisInputData() {
 
   // Same rules as normalize_z_plane() in pipelineutils.py (the server checks again)
   if (zPlane && !/^(all|-?\d+(\s*-\s*-?\d+)?(\s*,\s*-?\d+(\s*-\s*-?\d+)?)*)$/i.test(zPlane)) {
-      displayModalMessage("z-plane must be 'all' or integers/ranges like 0,2-5.");
+      displayModalMessage("z-plane must be integers/ranges like 0,2-5.");
       return;
   }
   if (zPlane.toLowerCase() === 'all' &&
