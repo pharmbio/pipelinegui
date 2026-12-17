@@ -6,3 +6,7 @@ __pycache__
 .env
 settings_dev_local.json
 kube_config
+
+# local Claude Code files
+CLAUDE.md
+.claude/
